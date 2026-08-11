@@ -8,7 +8,7 @@
   :root{
     --bg:#0d0b0c; --bg2:#151113; --panel:#1c1719; --panel2:#241d20;
     --line:#3a2f33; --ink:#f3ece7; --muted:#a99a92;
-    --red:#b3121f; --red2:#e11d2a; --gold:#c8a45c;
+    --red:#c62b3b; --red2:#e63c4a; --gold:#ef7d88; /* vermelho da marca Naru + acento em tom claro do mesmo vermelho */
     --green:#3f9e6b; --amber:#c9922b;
     --radius:16px; --shadow:0 18px 50px rgba(0,0,0,.45);
     font-synthesis:none;
@@ -27,12 +27,17 @@
   header.top{position:sticky;top:0;z-index:50;background:rgba(13,11,12,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
   .top-inner{display:flex;align-items:center;justify-content:space-between;height:66px}
   .brand{display:flex;align-items:center;gap:12px}
-  .brand .mark{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(160deg,var(--red2),var(--red));box-shadow:0 8px 24px rgba(179,18,31,.45);font-weight:800;font-size:20px;color:#fff;font-family:"Hiragino Sans","Yu Gothic",serif}
+  .brand .mark{width:44px;height:44px;display:grid;place-items:center;background:transparent}
+  .brand .mark svg{width:100%;height:100%;filter:drop-shadow(0 4px 10px rgba(230,60,74,.35))}
+  .naru-hero{width:118px;height:118px;margin:0 auto 12px}
+  .naru-hero svg{width:100%;height:100%;filter:drop-shadow(0 10px 26px rgba(230,60,74,.4))}
+  .naru-word{font-size:36px;font-weight:800;line-height:1;letter-spacing:.01em;color:var(--ink)}
+  .naru-sub{font-size:11px;letter-spacing:.26em;color:var(--muted);margin-top:7px}
   .brand h1{font-size:16px;letter-spacing:.28em;margin:0;font-weight:700}
   .brand small{display:block;color:var(--gold);letter-spacing:.34em;font-size:9.5px;margin-top:2px}
   .tabs{display:flex;gap:6px;background:var(--panel);border:1px solid var(--line);padding:5px;border-radius:12px}
   .tabs button{background:transparent;border:0;color:var(--muted);font-weight:600;font-size:13px;padding:9px 16px;border-radius:8px;cursor:pointer;transition:.15s}
-  .tabs button.active{background:linear-gradient(160deg,var(--red2),var(--red));color:#fff;box-shadow:0 6px 18px rgba(179,18,31,.35)}
+  .tabs button.active{background:linear-gradient(160deg,var(--red2),var(--red));color:#fff;box-shadow:0 6px 18px rgba(230,60,74,.35)}
   .tabs button:not(.active):hover{color:var(--ink)}
 
   /* ---------- QUIZ ---------- */
@@ -52,14 +57,14 @@
   .q-sub{color:var(--muted);font-size:14px;margin:0 0 24px;line-height:1.5}
 
   .nav{display:flex;gap:12px;margin-top:28px}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(160deg,var(--red2),var(--red));color:#fff;border:0;padding:15px 22px;border-radius:12px;font-size:14.5px;font-weight:700;cursor:pointer;transition:.15s;box-shadow:0 10px 26px rgba(179,18,31,.35);flex:1}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(160deg,var(--red2),var(--red));color:#fff;border:0;padding:15px 22px;border-radius:12px;font-size:14.5px;font-weight:700;cursor:pointer;transition:.15s;box-shadow:0 10px 26px rgba(230,60,74,.35);flex:1}
   .btn:hover{filter:brightness(1.08)}
   .btn:disabled{opacity:.35;cursor:not-allowed;box-shadow:none;filter:none}
   .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink);box-shadow:none;flex:0 0 auto;padding:15px 20px}
   .btn.ghost:hover{border-color:#5a4a4f;filter:none}
 
   input,select,textarea{width:100%;background:var(--bg2);border:1px solid var(--line);color:var(--ink);padding:14px 15px;border-radius:12px;font-size:15px;font-family:inherit;outline:none;transition:.15s;color-scheme:dark}
-  input:focus,select:focus,textarea:focus{border-color:var(--red2);box-shadow:0 0 0 3px rgba(225,29,42,.14)}
+  input:focus,select:focus,textarea:focus{border-color:var(--red2);box-shadow:0 0 0 3px rgba(230,60,74,.14)}
   textarea{resize:vertical;min-height:80px}
   /* dropdown estilizado + garantia de contraste das opções */
   select{
@@ -80,17 +85,18 @@
   .chips{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
   .chip{border:1px solid var(--line);background:var(--bg2);border-radius:12px;padding:16px 4px;text-align:center;cursor:pointer;transition:.14s;font-size:18px;font-weight:700}
   .chip:hover{border-color:#5a4a4f}
-  .chip.sel{border-color:var(--red2);background:linear-gradient(180deg,rgba(225,29,42,.14),transparent);box-shadow:0 0 0 3px rgba(225,29,42,.12)}
+  .chip.sel{border-color:var(--red2);background:linear-gradient(180deg,rgba(230,60,74,.14),transparent);box-shadow:0 0 0 3px rgba(230,60,74,.12)}
   .chip small{display:block;font-size:10.5px;color:var(--muted);font-weight:500;margin-top:3px}
 
   /* area cards */
   .areas{display:grid;gap:12px}
   .area{display:flex;align-items:center;gap:14px;text-align:left;cursor:pointer;border:1px solid var(--line);background:var(--bg2);border-radius:14px;padding:16px 18px;transition:.14s;width:100%}
   .area:hover{border-color:#5a4a4f}
-  .area.sel{border-color:var(--red2);background:linear-gradient(180deg,rgba(225,29,42,.12),transparent);box-shadow:0 0 0 3px rgba(225,29,42,.12)}
+  .area.sel{border-color:var(--red2);background:linear-gradient(180deg,rgba(230,60,74,.12),transparent);box-shadow:0 0 0 3px rgba(230,60,74,.12)}
   .area .ic{width:44px;height:44px;border-radius:11px;display:grid;place-items:center;font-size:22px;background:var(--panel2);border:1px solid var(--line);flex:0 0 auto}
-  .area .nm{font-weight:700;font-size:15px}
-  .area .cap{color:var(--muted);font-size:12px;margin-top:2px}
+  .area>span:nth-child(2){display:flex;flex-direction:column;min-width:0}
+  .area .nm{display:block;font-weight:700;font-size:15px;line-height:1.3;letter-spacing:.005em}
+  .area .cap{display:block;color:var(--muted);font-size:12px;margin-top:4px;line-height:1.4}
   .area .rt{margin-left:auto;color:var(--muted);font-size:12px;text-align:right}
   .area.full{opacity:.4;cursor:not-allowed}
 
@@ -103,7 +109,7 @@
   .slot .t{font-weight:700;font-size:14px}
   .slot .s{font-size:10px;color:var(--muted);margin-top:3px}
   .slot:hover{border-color:#5a4a4f}
-  .slot.sel{border-color:var(--red2);background:linear-gradient(180deg,rgba(225,29,42,.16),transparent)}
+  .slot.sel{border-color:var(--red2);background:linear-gradient(180deg,rgba(230,60,74,.16),transparent)}
   .slot.full{opacity:.3;cursor:not-allowed}
   .slot.walkin{cursor:default;border-style:dashed;background:transparent;opacity:.75}
   .slot.walkin .t{color:var(--muted);font-weight:600}
@@ -118,6 +124,12 @@
   .empty{color:var(--muted);text-align:center;padding:26px 10px;font-size:14px}
   .notice{background:rgba(201,146,43,.1);border:1px solid rgba(201,146,43,.32);color:#e2b458;border-radius:12px;padding:12px 15px;font-size:13px;line-height:1.5}
   .notice b{color:#f0c876}
+  /* aviso de tolerância em destaque (tela final) */
+  .tol-callout{display:flex;gap:15px;align-items:flex-start;text-align:left;max-width:450px;margin:2px auto 22px;padding:18px 20px;border-radius:16px;background:linear-gradient(180deg,rgba(230,60,74,.16),rgba(230,60,74,.06));border:1.5px solid rgba(230,60,74,.5);box-shadow:0 10px 30px rgba(230,60,74,.14)}
+  .tol-callout .tol-ic{font-size:30px;line-height:1;flex:0 0 auto}
+  .tol-callout .tol-h{font-weight:800;font-size:17px;color:#ff7079;margin-bottom:5px;letter-spacing:.01em}
+  .tol-callout .tol-b{font-size:13.5px;color:var(--muted);line-height:1.55}
+  .tol-callout .tol-b b{color:var(--ink)}
   /* mapa de assentos */
   .seatmap-scroll{overflow-x:auto;padding:4px 0 8px;margin-top:6px;-webkit-overflow-scrolling:touch}
   /* balcão em L: braço vertical (v) + braço horizontal (h) unidos no canto */
@@ -131,7 +143,7 @@
   .seat.av{background:linear-gradient(180deg,#4bb47e,#3f9e6b);color:#05130c}
   .seat.av:hover{filter:brightness(1.12);transform:translateY(-2px)}
   .seat.oc{background:#2a2427;color:#6b5f62;cursor:not-allowed;border-color:#3a2f33}
-  .seat.se{background:linear-gradient(180deg,var(--red2),var(--red));color:#fff;border-color:#ffd9dd;box-shadow:0 0 0 3px rgba(225,29,42,.28);transform:translateY(-2px)}
+  .seat.se{background:linear-gradient(180deg,var(--red2),var(--red));color:#fff;border-color:#ffd9dd;box-shadow:0 0 0 3px rgba(230,60,74,.28);transform:translateY(-2px)}
   .legend{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:14px;color:var(--muted);font-size:12px}
   .legend i.dots{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:6px;vertical-align:-2px}
   .legend i.av{background:#3f9e6b} .legend i.oc{background:#2a2427;border:1px solid #3a2f33} .legend i.se{background:var(--red2)}
@@ -175,10 +187,10 @@
   .badge{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:700}
   .badge.confirmada{background:rgba(63,158,107,.15);color:#6fd39b}
   .badge.pendente{background:rgba(201,146,43,.15);color:#e2b458}
-  .badge.cancelada{background:rgba(225,29,42,.13);color:#f0868f}
+  .badge.cancelada{background:rgba(230,60,74,.13);color:#f0868f}
   .badge.chegou{background:rgba(63,150,158,.18);color:#63c8d0}
   .badge.noshow{background:rgba(150,120,120,.18);color:#d9a7a7}
-  .flag-late{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:20px;font-size:10.5px;font-weight:700;background:rgba(225,29,42,.16);color:#f0868f;border:1px solid rgba(225,29,42,.3);margin-left:6px;animation:pulse 1.4s infinite}
+  .flag-late{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:20px;font-size:10.5px;font-weight:700;background:rgba(230,60,74,.16);color:#f0868f;border:1px solid rgba(230,60,74,.3);margin-left:6px;animation:pulse 1.4s infinite}
   .msgbox{margin-top:8px;background:var(--bg2);border:1px dashed var(--line);border-radius:10px;padding:9px 11px;font-size:11.5px;color:var(--muted);line-height:1.45;white-space:normal;text-align:left;max-width:340px;margin-left:auto}
   .wabtn{display:inline-flex;align-items:center;gap:6px;margin-top:7px;background:rgba(37,211,102,.14);border:1px solid rgba(37,211,102,.4);color:#4ee07e;border-radius:8px;padding:6px 11px;font-size:12px;font-weight:600;cursor:pointer;text-decoration:none}
   .wabtn:hover{background:rgba(37,211,102,.22)}
@@ -272,7 +284,7 @@
 <header class="top">
   <div class="wrap top-inner">
     <div class="brand">
-      <div class="mark">成</div>
+      <div class="mark" id="brandMark"></div>
       <div><h1>NARU PRIME</h1><small>ALTO DA LAPA · SÃO PAULO</small></div>
     </div>
     <nav class="tabs">
@@ -382,6 +394,25 @@ const REST = {
 };
 const WD = ["Domingo","Segunda-feira","Terça-feira","Quarta-feira","Quinta-feira","Sexta-feira","Sábado"];
 const STORE = "naru_reservas_v3";
+
+/* logo Naru (símbolo) recriado em SVG — a esfera segue a cor da marca (--red2) */
+const NARU_SVG = `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Naru">
+  <defs><clipPath id="naruClip"><circle cx="60" cy="59" r="53"/></clipPath></defs>
+  <circle cx="60" cy="59" r="53" fill="var(--red2)"/>
+  <g clip-path="url(#naruClip)" fill="none" stroke="#08070a" stroke-linecap="round">
+    <path d="M0,50 C42,38 84,42 124,56" stroke-width="3.2"/>
+    <path d="M2,42 C38,26 82,28 122,44" stroke-width="2.3"/>
+    <path d="M2,60 C40,46 86,50 122,70" stroke-width="2.3"/>
+    <path d="M8,70 C42,56 84,62 116,82" stroke-width="2.1"/>
+    <path d="M14,80 C44,68 80,74 104,92" stroke-width="1.9"/>
+    <path d="M22,90 C46,80 74,86 94,102" stroke-width="1.7"/>
+    <path d="M32,99 C50,92 68,96 84,107" stroke-width="1.5"/>
+    <path d="M42,9 C31,22 28,35 34,49" stroke-width="2.1"/>
+    <path d="M35,10 C25,24 24,37 31,51" stroke-width="1.9"/>
+    <path d="M28,13 C19,27 20,40 29,54" stroke-width="1.7"/>
+    <path d="M22,18 C15,30 17,42 27,55" stroke-width="1.5"/>
+  </g>
+</svg>`;
 
 /* ================= STORAGE ================= */
 let reservas = load();
@@ -506,9 +537,10 @@ function renderQuiz(){
 /* ---- passos ---- */
 function stepIntro(){
   return `<div class="step success" style="padding:6px 4px">
-    <div class="seal" style="background:radial-gradient(circle at 50% 35%,rgba(200,164,92,.25),transparent 70%);border-color:rgba(200,164,92,.4)">成</div>
-    <div class="q-ki">予約 · NARU PRIME</div>
-    <h2 class="q-title" style="font-size:28px">Vamos reservar sua mesa</h2>
+    <div class="naru-hero">${NARU_SVG}</div>
+    <div class="naru-word">Naru</div>
+    <div class="naru-sub">RESTAURANT &amp; SUSHI BAR</div>
+    <h2 class="q-title" style="font-size:26px;margin-top:22px">Vamos reservar sua mesa</h2>
     <p class="q-sub" style="max-width:420px;margin:0 auto 8px">Responda algumas perguntas rápidas e garanta seu lugar na experiência japonesa mais sofisticada do Alto da Lapa.</p>
     <p class="hint" style="margin-bottom:26px">Leva menos de 1 minuto ⏱️</p>
     <div class="nav"><button class="btn" onclick="next()">Começar reserva →</button></div>
@@ -733,7 +765,13 @@ function stepDone(){
     <p>Obrigado, <b>${escapeHtml(draft.name.split(" ")[0])}</b>. Registramos seu pedido para <b>${draft.party} ${draft.party===1?'pessoa':'pessoas'}</b> em <b>${a.name}</b>, ${prettyShort(draft.date)} às <b>${draft.time}</b>.</p>
     <div class="ticket"><div class="lbl">CÓDIGO DA RESERVA</div><div class="val code">${lastCode}</div></div>
     <div><span class="waitpill"><span class="pulse"></span>Aguarde — iremos confirmar sua reserva</span></div>
-    <div class="notice" style="max-width:420px;margin:0 auto 18px;text-align:left">⏳ <b>Tolerância de ${REST.tolerance} minutos.</b> Chegue no horário: após ${REST.tolerance} min de atraso, a reserva poderá ser cancelada.</div>
+    <div class="tol-callout">
+      <div class="tol-ic">⏱️</div>
+      <div>
+        <div class="tol-h">Tolerância de ${REST.tolerance} minutos</div>
+        <div class="tol-b">Chegue em até <b>${REST.tolerance} minutos</b> após o horário reservado. Passado esse tempo, a reserva é <b>cancelada automaticamente</b> e a mesa liberada.</div>
+      </div>
+    </div>
     <p class="hint" style="max-width:380px;margin:0 auto 24px">Você receberá a confirmação pelo telefone informado. Em caso de imprevisto, ligue para (11) 3641-6679.</p>
     <div class="nav" style="max-width:320px;margin:0 auto">
       <button class="btn ghost" onclick="newReserva()">Nova reserva</button>
@@ -867,6 +905,7 @@ function toast(msg,err){ const el=document.getElementById("toast"); el.textConte
 function escapeHtml(s){ return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
 
 /* ================= BOOT ================= */
+document.getElementById("brandMark").innerHTML = NARU_SVG;
 renderQuiz();
 // varredura periódica: atualiza flags de atraso e aplica auto no-show quando ligado
 setInterval(()=>{ const app=document.getElementById("admin-app"); const visible=app && !app.classList.contains("hidden"); sweepNoShows(); if(visible) renderAdmin(); }, 60000);

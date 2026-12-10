@@ -211,6 +211,10 @@
   .lock{max-width:380px;margin:60px auto;text-align:center}
   .toolbar{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;margin-bottom:18px}
   .toolbar .grow{flex:1}
+  .date-nav{display:flex;align-items:flex-end;gap:8px}
+  .navbtn{width:46px;height:50px;border-radius:11px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font-size:20px;cursor:pointer;flex:0 0 auto;transition:.15s}
+  .navbtn:hover{border-color:var(--red2);color:var(--red2)}
+  .tb-actions{display:flex;gap:10px}
   .pill{display:inline-block;padding:4px 10px;border:1px solid var(--line);border-radius:20px;font-size:11.5px;color:var(--muted)}
   footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:12px;text-align:center}
   .hidden{display:none!important}
@@ -256,12 +260,17 @@
     /* admin hero + toolbar */
     .hero{padding:22px 0 4px}
     .hero h2{font-size:22px}
-    .toolbar{flex-direction:column;align-items:stretch;gap:10px}
+    .toolbar{flex-direction:column;align-items:stretch;gap:12px}
     .toolbar .grow{display:none}
-    .toolbar label.f,.toolbar .btn.sm{width:100%}
-    .kpis{gap:10px}
-    .kpi{padding:14px}
-    .kpi .n{font-size:22px}
+    .date-nav{display:flex}
+    .date-nav label.f{flex:1;margin:0}
+    .tb-actions{display:grid;grid-template-columns:1fr 1fr}
+    .tb-actions .btn.sm{width:100%}
+    /* KPIs compactos: 3 colunas para caber em 2 linhas */
+    .kpis{grid-template-columns:repeat(3,1fr);gap:8px}
+    .kpi{padding:11px 10px;border-radius:12px}
+    .kpi .n{font-size:19px}
+    .kpi .l{font-size:9px;letter-spacing:.02em;margin-top:3px;line-height:1.25}
     .card .hd{flex-direction:column;align-items:flex-start;gap:4px}
 
     /* tabela de reservas vira CARDS */
@@ -324,11 +333,17 @@
     <div class="wrap hero"><div class="ki">管理 · GESTÃO</div><h2>Painel de reservas</h2></div>
     <section class="wrap" style="padding:26px 0 60px">
       <div class="toolbar">
-        <label class="f" style="margin:0"><span>Data</span><input type="date" id="a-date" onchange="renderAdmin()"></label>
+        <div class="date-nav">
+          <button class="navbtn" onclick="shiftDate(-1)" aria-label="Dia anterior">‹</button>
+          <label class="f" style="margin:0"><span>Data</span><input type="date" id="a-date" onchange="renderAdmin()"></label>
+          <button class="navbtn" onclick="shiftDate(1)" aria-label="Próximo dia">›</button>
+        </div>
         <div class="grow"></div>
         <label class="switch" title="Cancela automaticamente reservas que passam da tolerância"><input type="checkbox" id="a-auto" onchange="toggleAuto(this.checked)"><span class="track"></span> Auto no-show (10 min)</label>
-        <button class="btn sm ghost" onclick="openManual()">+ Reserva manual</button>
-        <button class="btn sm ghost" onclick="exportCSV()">Exportar CSV</button>
+        <div class="tb-actions">
+          <button class="btn sm ghost" onclick="openManual()">+ Reserva manual</button>
+          <button class="btn sm ghost" onclick="exportCSV()">Exportar CSV</button>
+        </div>
       </div>
       <div class="kpis" id="a-kpis"></div>
       <div class="card" style="margin-top:22px">
@@ -793,6 +808,7 @@ function enterAdmin(){
   sweepNoShows();
   renderAdmin();
 }
+function shiftDate(n){ const di=document.getElementById("a-date"); di.value=addDays(di.value||todayISO(), n); renderAdmin(); }
 function renderAdmin(){
   const date=document.getElementById("a-date").value||todayISO();
   document.getElementById("a-daylabel").textContent=prettyDate(date);
